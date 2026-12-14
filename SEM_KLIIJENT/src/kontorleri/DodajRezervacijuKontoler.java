@@ -159,6 +159,8 @@ public class DodajRezervacijuKontoler {
                         komunikacija.Komunikacija.getInstance().izmeniRezervaciju(rezervacijaLova);
                     } catch (Exception ex) {
                         Logger.getLogger(DodajRezervacijuKontoler.class.getName()).log(Level.SEVERE, null, ex);
+                        JOptionPane.showMessageDialog(null, "Sistem ne može da izmeni rezervaciju.");
+                        return;
                     }
                     JOptionPane.showMessageDialog(null, "Sistem je izmenio rezervaciju lova.");
                     dnrForm.dispose();
