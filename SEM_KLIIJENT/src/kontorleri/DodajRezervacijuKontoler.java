@@ -123,11 +123,11 @@ public class DodajRezervacijuKontoler {
                 dnrForm.getTxtIznos().setText(String.valueOf(iznosRezervacije));
                 rezervacijaLova.setIznosRezervacije(iznosRezervacije);
 
+                List<StavkaRezervacijeLova> trenutneStavke = rezervacijaLova.getStavke();
                 rezervacijaLova = new RezervacijaLova(-1, datumRezervacije, sezona, iznosRezervacije,
                         organizatorLova, lovackaGrupa, opstina);
-
-                rezervacijaLova.setStavke(stavke);
-
+                rezervacijaLova.setStavke(trenutneStavke);
+                
                 try {
                     komunikacija.Komunikacija.getInstance().dodajRezervaciju(rezervacijaLova);
                     JOptionPane.showMessageDialog(null, "Sistem je zapamtio rezervaciju.");
