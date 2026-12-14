@@ -179,7 +179,8 @@ public class RezervacijaLova implements ApstraktniDomenskiObjekat {
 
             int idLovackaGrupa = rs.getInt("lovackagrupa.idLovackaGrupa");
             String imeGrupe = rs.getString("lovackagrupa.imeGrupe");
-            LovackaGrupa lovackaGrupa = new LovackaGrupa(idLovackaGrupa, imeGrupe, idOpstina);
+            int brojClanova = rs.getInt("lovackagrupa.brojClanova");
+            LovackaGrupa lovackaGrupa = new LovackaGrupa(idLovackaGrupa, imeGrupe, brojClanova);
 
             int idRezervacijaLova = rs.getInt("rezervacijalova.idRezervacijaLova");
             Date datumRezervacije = rs.getDate("rezervacijalova.datumRezervacije");
