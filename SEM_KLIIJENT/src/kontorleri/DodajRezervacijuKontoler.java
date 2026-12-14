@@ -123,11 +123,11 @@ public class DodajRezervacijuKontoler {
                 dnrForm.getTxtIznos().setText(String.valueOf(iznosRezervacije));
                 rezervacijaLova.setIznosRezervacije(iznosRezervacije);
 
+                List<StavkaRezervacijeLova> trenutneStavke = rezervacijaLova.getStavke();
                 rezervacijaLova = new RezervacijaLova(-1, datumRezervacije, sezona, iznosRezervacije,
                         organizatorLova, lovackaGrupa, opstina);
-
-                rezervacijaLova.setStavke(stavke);
-
+                rezervacijaLova.setStavke(trenutneStavke);
+                
                 try {
                     komunikacija.Komunikacija.getInstance().dodajRezervaciju(rezervacijaLova);
                     JOptionPane.showMessageDialog(null, "Sistem je zapamtio rezervaciju.");
@@ -159,6 +159,8 @@ public class DodajRezervacijuKontoler {
                         komunikacija.Komunikacija.getInstance().izmeniRezervaciju(rezervacijaLova);
                     } catch (Exception ex) {
                         Logger.getLogger(DodajRezervacijuKontoler.class.getName()).log(Level.SEVERE, null, ex);
+                        JOptionPane.showMessageDialog(null, "Sistem ne može da izmeni rezervaciju.");
+                        return;
                     }
                     JOptionPane.showMessageDialog(null, "Sistem je izmenio rezervaciju lova.");
                     dnrForm.dispose();

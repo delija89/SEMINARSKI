@@ -127,8 +127,7 @@ public class DodajNovogOrganizatoraKontroler {
             for (Opstina opstina : sveOpstine) {
                 dnoForm.getCmbOpstina().addItem(opstina);
             }
-            dnoForm.getCmbOpstina().setSelectedItem(dnoForm);
-            //
+            dnoForm.getCmbOpstina().setSelectedItem(ol.getOpstina());
             dnoForm.getTxtUsername().setText(ol.getUsername());
             dnoForm.getTxtPassword().setText(ol.getPassword());
 
